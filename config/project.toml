@@ -29,6 +29,22 @@ license = "CC-BY-3.0-IGO"
 attribution = "GeoThai, from OCHA COD-AB and the Royal Thai Survey Department"
 timeout_s = 120
 
+[dem]
+source = "Copernicus DEM GLO-30"
+# AWS Open Data bucket s3://copernicus-dem-30m/ over HTTPS. A tile is <base_url><name>/<name>.tif.
+base_url = "https://copernicus-dem-30m.s3.amazonaws.com/"
+tile_name = "Copernicus_DSM_COG_10_{lat}_00_{lon}_00_DEM"
+pixel_size_m = 30
+timeout_s = 300
+# The tiles declare no nodata value: anything non-finite or below this height (e.g. -32767) is a void.
+void_below_m = -100
+# Stop instead of interpolating if more than this share of the source pixels are voids.
+max_void_fraction = 0.01
+# Licence Article 6: notice for adapted data, and the disclaimer that must travel with it.
+license = "Licence for Copernicus DEM instance COP-DEM-GLO-30-F (Full, Free & Open)"
+attribution = "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved"
+disclaimer = "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30"
+
 [projection]
 # Working CRS: UTM zone 48N, 1 Blender unit = 1 m, scene origin at the centroid of district 4110.
 epsg = 32648

@@ -68,11 +68,11 @@ def fetch_boundaries(cfg: dict) -> tuple[dict, dict]:
             "features": [f for f in fc["features"] if f["properties"].get(key) == code],
         })
 
-    _record_sources(Path(cfg["paths"]["processed_dir"]) / "sources.json", sources)
+    record_sources(Path(cfg["paths"]["processed_dir"]) / "sources.json", sources)
     return fcs[0], fcs[1]
 
 
-def _record_sources(path: Path, entries: list[dict]) -> None:
+def record_sources(path: Path, entries: list[dict]) -> None:
     """Upsert entries by url into sources.json, keeping entries other pipeline steps wrote."""
     existing = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
     urls = {e["url"] for e in entries}
