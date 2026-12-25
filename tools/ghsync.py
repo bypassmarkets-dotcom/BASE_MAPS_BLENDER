@@ -16,7 +16,7 @@ def api(path, method="GET", body=None):
     if body is not None:
         tmp = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False)
         json.dump(body, tmp); tmp.close()
-        cmd += ["-d", "@" + tmp.name]
+        cmd += ["--data-binary", "@" + tmp.name, "-H", "Content-Type: application/json"]
     r = subprocess.run(cmd, capture_output=True, text=True)
     if tmp: os.unlink(tmp.name)
     try:
@@ -72,7 +72,9 @@ def push(d, branch):
                 entries.append({"path": path, "mode": "100644", "type": "blob", "sha": None}); continue
             data = subprocess.run(["git", "-C", d, "show", f"{sha}:{path}"], capture_output=True, check=True).stdout
             mode = git(d, "ls-tree", sha, "--", path).split()[0]
-            _, b = api(f"/repos/{REPO}/git/blobs", "POST", {"content": base64.b64encode(data).decode(), "encoding": "base64"})
+            s_, b = api(f"/repos/{REPO}/git/blobs", "POST", {"content": base64.b64encode(data).decode(), "encoding": "base64"})
+            if s_ != 201: sys.exit(f"blob {path} failed {s_} {str(b)[:300]}")
+            print(f"  blob {path} {len(data)} bytes", flush=True)
             entries.append({"path": path, "mode": mode, "type": "blob", "sha": b["sha"]})
         s, t = api(f"/repos/{REPO}/git/trees", "POST", {"base_tree": base_tree, "tree": entries})
         if s != 201: sys.exit(f"tree failed {s} {t}")

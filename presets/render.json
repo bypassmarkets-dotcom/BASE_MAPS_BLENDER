@@ -1,0 +1,6 @@
+{
+  "orientations": {"VERTICAL": [1080, 1920], "LANDSCAPE": [1920, 1080]},
+  "fps": [24, 30, 60],
+  "preview": {"engine": "CYCLES", "percentage": 50, "samples": 16},
+  "final": {"engine": "CYCLES", "percentage": 100, "samples": 256, "low_resource_samples": 64, "max_bounces": 4}
+}

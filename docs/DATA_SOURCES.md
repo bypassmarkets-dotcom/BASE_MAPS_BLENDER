@@ -70,3 +70,19 @@ write_aoi_outputs(aoi, district, subdistricts, cfg["paths"]["processed_dir"])
 build_heightmap(fetch_dem_tiles(aoi, cfg), aoi, cfg=cfg)
 PY
 ```
+
+## OpenStreetMap (roads, waterways, water bodies, forest, settlements, places)
+
+- Fetched through Overpass (mirror `maps.mail.ru`) for the AOI bbox; raw response kept in `data/raw/osm/`.
+- Licence: ODbL 1.0 — credit "© OpenStreetMap contributors".
+- 2026-12-25 fetch: 43 major roads, 3,922 local roads, 26 waterways, 343 water bodies, 12 forest and 2 agriculture polygons, 23 settlement areas, 115 places (incl. town วังสามหมอ, streams ห้วยหนองลิม, ลำพันชาด, ห้วยสังกะ).
+
+## ESA WorldCover 2021 v200 (land cover, 10 m)
+
+- Licence: CC BY 4.0 — "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium".
+- AOI shares: cropland 54.3 %, tree cover 36.7 %, grassland 5.7 %, water 1.9 %, built-up 1.3 %. Drives the forest scatter.
+
+## Sentinel-2 L2A true colour (terrain texture, 10 m)
+
+- Scenes S2C_48QUE_20260117 and S2C_48QUD_20260107 (cloud cover ≈ 0 %) via Earth Search STAC; 100 % AOI coverage.
+- Credit: "Contains modified Copernicus Sentinel data 2026".

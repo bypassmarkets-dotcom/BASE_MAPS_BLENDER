@@ -1,0 +1,60 @@
+[
+  {
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N16_00_E103_00_DEM/Copernicus_DSM_COG_10_N16_00_E103_00_DEM.tif",
+    "sha256": "8e325cbc2c0439445a21d68650726de20d5832865dc328a1ddb44a3d2098599e",
+    "fetched_at": "2026-12-25T04:36:27Z",
+    "license": "Licence for Copernicus DEM instance COP-DEM-GLO-30-F (Full, Free & Open)",
+    "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30"
+  },
+  {
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N17_00_E103_00_DEM/Copernicus_DSM_COG_10_N17_00_E103_00_DEM.tif",
+    "sha256": "f8a32a2c2017db1fb360f85a48446b105a5e9eb6812b89e5d35c49413268335f",
+    "fetched_at": "2026-12-25T04:36:28Z",
+    "license": "Licence for Copernicus DEM instance COP-DEM-GLO-30-F (Full, Free & Open)",
+    "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30"
+  },
+  {
+    "url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter  (query bbox 103.28588,16.77494,103.69855,17.25860)",
+    "sha256": "2c3f2cb33025cd6939fc3392f95938e450ffb0db1fd9e2da53885ace9c0bc3b6",
+    "fetched_at": "2026-12-25T04:38:34Z",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors"
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/GeoThai/boundaries@v2026.12.7/districts.geojson",
+    "sha256": "6c52e6c12bccdb7abeb67216f0dd28d3a6d4342b9d93e270e37b2f546def6d75",
+    "fetched_at": "2026-12-25T04:39:12Z",
+    "license": "CC-BY-3.0-IGO",
+    "attribution": "GeoThai, from OCHA COD-AB and the Royal Thai Survey Department"
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/GeoThai/boundaries@v2026.12.7/subdistricts.geojson",
+    "sha256": "165f0659e4095775617250f6d75982685be4f0ec44ce589ed3e1b7419f0509f5",
+    "fetched_at": "2026-12-25T04:39:15Z",
+    "license": "CC-BY-3.0-IGO",
+    "attribution": "GeoThai, from OCHA COD-AB and the Royal Thai Survey Department"
+  },
+  {
+    "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N15E102_Map.tif",
+    "sha256": "streamed-window (COG)",
+    "fetched_at": "2026-12-25T04:39:18Z",
+    "license": "CC-BY-4.0",
+    "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium"
+  },
+  {
+    "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/Q/UE/2026/1/S2C_48QUE_20260117_0_L2A/TCI.tif",
+    "sha256": "streamed (COG)",
+    "fetched_at": "2026-12-25T04:40:06Z",
+    "license": "Copernicus Sentinel data terms (free, full and open)",
+    "attribution": "Contains modified Copernicus Sentinel data 2026"
+  },
+  {
+    "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/Q/UD/2026/1/S2C_48QUD_20260107_0_L2A/TCI.tif",
+    "sha256": "streamed (COG)",
+    "fetched_at": "2026-12-25T04:40:06Z",
+    "license": "Copernicus Sentinel data terms (free, full and open)",
+    "attribution": "Contains modified Copernicus Sentinel data 2026"
+  }
+]

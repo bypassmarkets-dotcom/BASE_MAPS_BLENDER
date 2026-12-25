@@ -1,0 +1,13 @@
+{
+  "CAMERA_01": {"name": "AERIAL_OVERVIEW", "path_source": "orbit", "radius_m": 26000, "altitude_m": 15000, "arc_deg": 40, "focal_mm": 35, "dof_enabled": false, "fstop": 8.0, "duration_s": 10},
+  "CAMERA_02": {"name": "HIGH_ALTITUDE_FLYOVER", "path_source": "waypoints", "focal_mm": 24, "dof_enabled": false, "fstop": 8.0, "duration_s": 10,
+                "note": "Follows Highway 227 (OSM ref 227) north-east out of Wang Sam Mo town towards the central reservoir and the Phu Phan foothills",
+                "cam_xy": [[-3800, -15400], [-2600, -13200], [-1300, -11000], [0, -8800]], "cam_agl_m": [1750, 1680, 1600, 1520],
+                "tgt_xy": [[-1600, -9400], [300, -6800], [2200, -4100], [4100, -1500]]},
+  "CAMERA_03": {"name": "MOUNTAIN_DESCENT", "path_source": "descent", "start_alt_m": 6000, "end_agl_m": 900, "approach_m": 9000, "focal_mm": 50, "dof_enabled": false, "fstop": 8.0, "duration_s": 10},
+  "CAMERA_04": {"name": "RIVER_TRACKING", "path_source": "river", "agl_m": 400, "speed_mps": 90, "focal_mm": 35, "dof_enabled": false, "fstop": 8.0, "duration_s": 10},
+  "CAMERA_05": {"name": "ROAD_FOLLOWING", "path_source": "road", "agl_m": 250, "speed_mps": 70, "focal_mm": 28, "dof_enabled": false, "fstop": 8.0, "duration_s": 10},
+  "CAMERA_06": {"name": "LOCATION_REVEAL", "path_source": "poi:place=town,name=วังสามหมอ", "start_dist_m": 3200, "end_dist_m": 1400, "agl_m": 700, "focal_mm": 85, "dof_enabled": true, "fstop": 4.0, "duration_s": 10},
+  "CAMERA_07": {"name": "CINEMATIC_ORBIT", "path_source": "orbit", "radius_m": 8000, "altitude_m": 3000, "arc_deg": 60, "focal_mm": 50, "dof_enabled": false, "fstop": 8.0, "duration_s": 10},
+  "CAMERA_08": {"name": "GROUND_TO_AERIAL", "path_source": "ground_to_aerial", "start_agl_m": 30, "end_agl_m": 3000, "focal_mm": 24, "dof_enabled": false, "fstop": 8.0, "duration_s": 10}
+}
