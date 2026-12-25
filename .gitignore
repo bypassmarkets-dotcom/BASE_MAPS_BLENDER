@@ -1,0 +1,7 @@
+.superpowers/
+data/raw/
+__pycache__/
+*.pyc
+.venv/
+exports/
+*.blend1
