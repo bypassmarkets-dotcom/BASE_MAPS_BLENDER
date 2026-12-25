@@ -29,6 +29,12 @@ license = "CC-BY-3.0-IGO"
 attribution = "GeoThai, from OCHA COD-AB and the Royal Thai Survey Department"
 timeout_s = 120
 
+[projection]
+# Working CRS: UTM zone 48N, 1 Blender unit = 1 m, scene origin at the centroid of district 4110.
+epsg = 32648
+# Margin added on every side of the district extent, in metres.
+buffer_m = 3000
+
 [paths]
 # Relative to the repository root.
 raw_dir = "data/raw"
