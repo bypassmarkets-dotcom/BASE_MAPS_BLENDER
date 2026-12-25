@@ -1,0 +1,41 @@
+# Constants from the plan's Global Constraints. Edit here, not in code.
+
+[project]
+name = "BASE_MAPS_BLENDER"
+blend_file = "BASE_MAPS_BLENDER.blend"
+
+[area]
+district_code = "4110"
+province_code = "41"
+district_name_th = "วังสามหมอ"
+# Expected WGS 84 bbox of district 4110 in GeoThai v2026.12.7: [min_lon, min_lat, max_lon, max_lat]
+expected_bbox = [103.3165, 16.8031, 103.6681, 17.2299]
+bbox_tolerance_deg = 1e-4
+
+[area.subdistricts]
+"411001" = "หนองกุงทับม้า"
+"411002" = "หนองหญ้าไซ"
+"411003" = "บะยาว"
+"411004" = "ผาสุก"
+"411005" = "คำโคกสูง"
+"411006" = "วังสามหมอ"
+
+[boundaries]
+release = "v2026.12.7"
+base_url = "https://cdn.jsdelivr.net/gh/GeoThai/boundaries@v2026.12.7/"
+districts_file = "districts.geojson"
+subdistricts_file = "subdistricts.geojson"
+license = "CC-BY-3.0-IGO"
+attribution = "GeoThai, from OCHA COD-AB and the Royal Thai Survey Department"
+timeout_s = 120
+
+[projection]
+# Working CRS: UTM zone 48N, 1 Blender unit = 1 m, scene origin at the centroid of district 4110.
+epsg = 32648
+# Margin added on every side of the district extent, in metres.
+buffer_m = 3000
+
+[paths]
+# Relative to the repository root.
+raw_dir = "data/raw"
+processed_dir = "data/processed"
