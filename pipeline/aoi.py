@@ -6,7 +6,7 @@ Local coordinates are metres in the working CRS with the origin subtracted, so
 import copy
 import json
 from dataclasses import dataclass
-from functools import lru_cache
+from functools import cache
 from pathlib import Path
 
 from pyproj import Transformer
@@ -29,7 +29,7 @@ class Aoi:
     bbox_wgs84_buffered: tuple[float, float, float, float]  # (min_lon, min_lat, max_lon, max_lat)
 
 
-@lru_cache(maxsize=None)
+@cache
 def _transformer(src: int, dst: int) -> Transformer:
     return Transformer.from_crs(src, dst, always_xy=True)
 

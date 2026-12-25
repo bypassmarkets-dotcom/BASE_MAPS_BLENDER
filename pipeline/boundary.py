@@ -5,7 +5,7 @@ DataIntegrityError so the pipeline stops instead of continuing with substitute d
 """
 import hashlib
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import requests
@@ -59,7 +59,7 @@ def fetch_boundaries(cfg: dict) -> tuple[dict, dict]:
         sources.append({
             "url": url,
             "sha256": hashlib.sha256(resp.content).hexdigest(),
-            "fetched_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "fetched_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "license": b["license"],
             "attribution": b["attribution"],
         })
@@ -98,7 +98,7 @@ def verify_boundaries(district_fc: dict, subdistricts_fc: dict, cfg: dict | None
 
     tol = area["bbox_tolerance_deg"]
     got = bbox(district_fc)
-    if any(abs(g - e) > tol for g, e in zip(got, area["expected_bbox"])):
+    if any(abs(g - e) > tol for g, e in zip(got, area["expected_bbox"], strict=True)):
         raise DataIntegrityError(f"district bbox {got} differs from expected {tuple(area['expected_bbox'])}")
 
     expected = area["subdistricts"]

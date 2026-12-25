@@ -28,3 +28,12 @@ addopts = "-m 'not network' --strict-markers"
 markers = [
     "network: needs internet access to the pinned data sources (run with -m network)",
 ]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 110
+extend-exclude = ["docs", "tools"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]

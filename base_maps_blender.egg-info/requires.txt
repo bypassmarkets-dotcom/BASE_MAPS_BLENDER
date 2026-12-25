@@ -1,0 +1,8 @@
+requests
+shapely
+pyproj
+numpy
+rasterio
+
+[test]
+pytest
