@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "base-maps-blender"
+version = "0.1.0"
+description = "Reusable Blender 3D map system for Wang Sam Mo, Udon Thani (DOPA 4110)"
+requires-python = ">=3.11"
+dependencies = [
+    "requests",
+    "shapely",
+    "pyproj",
+    "numpy",
+    "rasterio",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["pipeline"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/pipeline"]
+pythonpath = ["."]
+addopts = "-m 'not network' --strict-markers"
+markers = [
+    "network: needs internet access to the pinned data sources (run with -m network)",
+]

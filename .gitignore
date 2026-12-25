@@ -5,3 +5,4 @@ __pycache__/
 .venv/
 exports/
 *.blend1
+.pytest_cache/
