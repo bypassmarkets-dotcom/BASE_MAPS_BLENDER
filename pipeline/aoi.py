@@ -1,7 +1,8 @@
 """Area of interest: project district 4110 to UTM 48N with the scene origin at its centroid.
 
 Local coordinates are metres in the working CRS with the origin subtracted, so
-1 Blender unit = 1 m and the district centroid sits at (0, 0).
+1 Blender unit = 1 m and the district centroid sits at (0, 0). `Aoi.bbox_m` is in
+these local metres; `Aoi.bbox_utm` gives the same bounds in absolute EPSG coordinates.
 """
 import copy
 import json
@@ -28,6 +29,12 @@ class Aoi:
     buffer_m: float
     bbox_wgs84_buffered: tuple[float, float, float, float]  # (min_lon, min_lat, max_lon, max_lat)
 
+    @property
+    def bbox_utm(self) -> tuple[float, float, float, float]:
+        """bbox_m in absolute `epsg` coordinates (origin added back)."""
+        minx, miny, maxx, maxy = self.bbox_m
+        return (minx + self.origin_e, miny + self.origin_n, maxx + self.origin_e, maxy + self.origin_n)
+
 
 @cache
 def _transformer(src: int, dst: int) -> Transformer:
@@ -48,17 +55,23 @@ def _project_fc(fc: dict, fn) -> dict:
     return out
 
 
+def _require_features(fc: dict | None, label: str) -> None:
+    if not fc or not fc.get("features"):
+        raise DataIntegrityError(f"{label} FeatureCollection is empty or missing; refusing to continue without real boundaries")
+
+
 def build_aoi(district_fc: dict, buffer_m: float | None = None, cfg: dict | None = None) -> Aoi:
     """Aoi of the district: origin at its projected centroid, bbox grown by buffer_m on every side.
 
     buffer_m and the EPSG code default to [projection] in config/project.toml.
     """
-    if not district_fc or not district_fc.get("features"):
-        raise DataIntegrityError("district FeatureCollection is empty or missing; no AOI without real boundaries")
+    _require_features(district_fc, "district")
     proj = (cfg or load_config())["projection"]
     epsg = proj["epsg"]
     if buffer_m is None:
         buffer_m = proj["buffer_m"]
+    if buffer_m < 0:
+        raise ValueError(f"buffer_m must be >= 0, got {buffer_m}")
 
     fwd = _transformer(WGS84, epsg)
     projected = _project_fc(district_fc, fwd.transform)
@@ -96,12 +109,19 @@ def to_local(fc: dict, aoi: Aoi) -> dict:
 
 
 def write_aoi_outputs(aoi: Aoi, district_fc: dict, subdistricts_fc: dict, out_dir) -> None:
-    """Write aoi.json, boundary_district.geojson and boundary_subdistricts.geojson to out_dir."""
-    out = Path(out_dir)
-    out.mkdir(parents=True, exist_ok=True)
+    """Write aoi.json, boundary_district.geojson and boundary_subdistricts.geojson to out_dir.
+
+    Both FeatureCollections are validated and all payloads built before anything is written,
+    so bad input raises DataIntegrityError and leaves no partial set behind.
+    """
+    _require_features(district_fc, "district")
+    _require_features(subdistricts_fc, "subdistricts")
     meta = {"epsg": aoi.epsg, "origin_e": aoi.origin_e, "origin_n": aoi.origin_n,
             "bbox_m": list(aoi.bbox_m), "buffer_m": aoi.buffer_m}
-    for name, data in (("aoi.json", meta),
-                       ("boundary_district.geojson", to_local(district_fc, aoi)),
-                       ("boundary_subdistricts.geojson", to_local(subdistricts_fc, aoi))):
+    payloads = (("aoi.json", meta),
+                ("boundary_district.geojson", to_local(district_fc, aoi)),
+                ("boundary_subdistricts.geojson", to_local(subdistricts_fc, aoi)))
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    for name, data in payloads:
         (out / name).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

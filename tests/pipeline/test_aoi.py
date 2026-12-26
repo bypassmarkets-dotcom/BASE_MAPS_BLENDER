@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 import pytest
+from pyproj import Transformer
 from shapely.geometry import shape
 from shapely.ops import unary_union
 
@@ -75,7 +76,8 @@ def test_custom_buffer_widens_bbox(district_fc, aoi):
 def test_bbox_is_local_and_holds_district_with_buffer(aoi, district_fc):
     minx, miny, maxx, maxy = unary_union(
         [shape(f["geometry"]) for f in to_local(district_fc, aoi)["features"]]).bounds
-    assert aoi.bbox_m == pytest.approx([minx - 3000, miny - 3000, maxx + 3000, maxy + 3000])
+    b = aoi.buffer_m
+    assert aoi.bbox_m == pytest.approx([minx - b, miny - b, maxx + b, maxy + b])
 
 
 def test_origin_is_utm_48n(aoi):
@@ -123,3 +125,32 @@ def test_write_outputs(tmp_path, aoi, district_fc, subdistricts_fc):
     district = json.loads((tmp_path / "boundary_district.geojson").read_text(encoding="utf-8"))
     assert district == to_local(district_fc, aoi)
     assert district["features"][0]["properties"]["name_th"] == "วังสามหมอ"
+
+
+def test_negative_buffer_rejected(district_fc):
+    with pytest.raises(ValueError, match="buffer_m"):
+        build_aoi(district_fc, buffer_m=-1)
+
+
+def test_zero_buffer_allowed(district_fc):
+    assert build_aoi(district_fc, buffer_m=0).buffer_m == 0
+
+
+def test_bbox_utm_is_absolute(aoi):
+    o = (aoi.origin_e, aoi.origin_n, aoi.origin_e, aoi.origin_n)
+    assert aoi.bbox_utm == pytest.approx(tuple(m + oo for m, oo in zip(aoi.bbox_m, o, strict=True)))
+    # Independent check: a district-interior point projected straight to EPSG:32648 falls inside bbox_utm.
+    e, n = Transformer.from_crs(4326, 32648, always_xy=True).transform(103.5, 17.0)
+    assert aoi.bbox_utm[0] < e < aoi.bbox_utm[2] and aoi.bbox_utm[1] < n < aoi.bbox_utm[3]
+
+
+_BAD_FCS = [None, {}, {"type": "FeatureCollection", "features": []}]
+
+
+@pytest.mark.parametrize("which", ["district", "subdistricts"])
+@pytest.mark.parametrize("bad", _BAD_FCS, ids=["none", "empty_dict", "empty_fc"])
+def test_write_outputs_rejects_bad_input_before_writing(tmp_path, aoi, district_fc, subdistricts_fc, which, bad):
+    fcs = {"district": district_fc, "subdistricts": subdistricts_fc, which: bad}
+    with pytest.raises(DataIntegrityError, match=f"^{which} FeatureCollection"):
+        write_aoi_outputs(aoi, fcs["district"], fcs["subdistricts"], tmp_path / "processed")
+    assert list(tmp_path.iterdir()) == []
